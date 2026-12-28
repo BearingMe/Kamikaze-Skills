@@ -1,6 +1,6 @@
 # Notice
 
-The **skills** in this repository (instructions and helper scripts) are released under the [MIT License](LICENSE). **The third-party tools, models, and guides they install or use keep their own licenses** — some forbid commercial use, and one also covers what it produces.
+The **skills** in this repository (instructions and helper scripts) are released under the [MIT License](LICENSE.md). **The third-party tools, models, and guides they install or use keep their own licenses** — some forbid commercial use, and one also covers what it produces.
 
 **Kamikaze Skills comes from an experimental project built for quick prototypes and private testing.**
 
