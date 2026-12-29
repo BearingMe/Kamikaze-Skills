@@ -1,5 +1,5 @@
 ---
-name: next-film-preproduction
+name: film-preproduction
 description: Use when a video has an approved script and nothing to show yet - to plan its shots, storyboard or animatic, make a cheap draft with a test voice, choose the look, list what must be found, made or filmed, collect images, clips and sounds with their sources and rights, or prepare a shooting list - or when a shot or an asset has to be added or replaced later.
 ---
 

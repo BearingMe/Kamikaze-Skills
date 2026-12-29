@@ -14,6 +14,13 @@ import argparse, json, re, sys
 from pathlib import Path
 
 
+# a line that is full should not end with one of these: it belongs to what comes next. English, Portuguese, Spanish, French, German, Italian
+SMALL = set("""a an the of to in on at by for from with and or but as than that if is are was were his her its my your our their this
+o os as um uma uns umas de do da dos das em no na nos nas num numa por pelo pela para pra pro com sem e ou mas que se seu sua meu minha ao aos à às é
+el la los las un una unos unas del al en con y pero su sus mi es le les une des du au aux dans par pour avec et mais qui son sa ses est
+der die das den dem ein eine einen und oder mit von zu im am auf für ist il lo gli uno di della alla nel per ma che è""".split())
+
+
 def clock(seconds):
     ms = round(seconds * 1000)
     return f"{ms // 3600000:02}:{ms // 60000 % 60:02}:{ms // 1000 % 60:02},{ms % 1000:03}"
@@ -56,6 +63,7 @@ def main():
     parser.add_argument("--gap", type=float, default=.3, help="a pause this long starts a new caption")
     parser.add_argument("--min-seconds", type=float, default=.5, help="keep a caption this long, if the next one leaves room")
     parser.add_argument("--hold", type=float, default=.3, help="keep a caption this long after its last word, if the next one leaves room")
+    parser.add_argument("--small", metavar="WORDS", help='small words that a full line should not end with, for a language that has none here: "og i på en". "" turns this off')
     parser.add_argument("--add", nargs="+", default=[], metavar="FROM-UNTIL=TEXT", help="in seconds. It gives way to the words around it")
     parser.add_argument("--write", nargs="+", default=[], metavar="SAID=WRITTEN", help="changes every place where these words are said")
     args = parser.parse_args()
@@ -64,14 +72,20 @@ def main():
     for change in args.write:
         words, found = write(words, change)
         print(f"{change}: {found} times" if found > 1 else change)
+    small = SMALL if args.small is None else set(args.small.casefold().split())
     for word in words:
         last = captions[-1] if captions else None
+        ended = last and (word["start"] - last[-1]["end"] >= args.gap or re.search(r"[.?!…][\"'”’)»]*$", last[-1]["word"]))
         if last and re.search(r"[$€£¥]$", last[-1]["word"]):              # never "R$" without its number
             last.append(word)
         elif not last or len(" ".join(w["word"] for w in [*last, word])) > args.max_chars or len(last) >= args.max_words \
-                or word["end"] - last[0]["start"] > args.max_seconds or word["start"] - last[-1]["end"] >= args.gap \
-                or re.search(r"[.?!…][\"'”’)»]*$", last[-1]["word"]):
-            captions.append([word])
+                or word["end"] - last[0]["start"] > args.max_seconds or ended:
+            carry = []
+            while last and not ended and len(last) > 1 and len(carry) < min(3, args.max_words - 1) and last[-1]["word"].casefold() in small:
+                carry.insert(0, last.pop())                                # "the" of the next line goes with it. With a comma after it, it stays
+            if carry and len(" ".join(w["word"] for w in [*carry, word])) > args.max_chars:
+                last += carry; carry = []
+            captions.append([*carry, word])
         else:
             last.append(word)
     for extra in args.add:

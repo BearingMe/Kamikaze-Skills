@@ -1,5 +1,5 @@
 ---
-name: next-use-manim
+name: use-manim
 description: Use when a video needs a programmatic animation with Manim Community - formulas, graphs, geometry, counters, simulations, diagrams, 3D shapes, or a transparent overlay, vertical or horizontal - or when a Manim render is letterboxed, cut off at the edge, late against the narration, grey while it fades, slow, hangs, or fails with a LaTeX error, or when Manim is missing.
 ---
 

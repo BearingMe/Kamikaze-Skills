@@ -1,5 +1,5 @@
 ---
-name: next-use-higgs-tts
+name: use-higgs-tts
 description: Use when a text must become speech with Higgs Audio v3 TTS - narration, voiceover, an invented narrator, voice cloning from a clip, emotion, pauses and sound effect tags, in 100+ languages - or when a Higgs take is flat, loses words, runs on, sounds like another person, or fails.
 ---
 
@@ -9,7 +9,7 @@ Higgs Audio v3 TTS acts a text, it does not only read it. Good narration comes f
 
 **You cannot hear.** Measurements reject bad takes. Only a person can approve a voice or a take, so always end by asking them to listen.
 
-You need the **use-audio-cpp** skill (it may be named `next-use-audio-cpp`), which installs and runs the model, and a speech-to-text skill to check the words. `<tools>` is the workspace's tools folder. Script paths are relative to this skill's folder.
+You need the **use-audio-cpp** skill, which installs and runs the model, and a speech-to-text skill to check the words. `<tools>` is the workspace's tools folder. Script paths are relative to this skill's folder.
 
 ## Before you start
 
@@ -39,18 +39,19 @@ Fix every error. Fix each warning or be able to say why it stays. For a narratio
 
 ```bash
 uv run scripts/takes.py --dir <tools> --model <higgs.gguf> --backend <backend> \
-  --lines lines.txt --voice voice.wav --out takes --seeds 7 21 42
+  --lines lines.txt --voice voice.wav --out takes --seeds 7 21 42 --lead-in "This was some time ago."
 ```
 
-**4. Reject the bad takes.**
+`--lead-in` is a short sentence in the language of the lines. It is said before each line and cut away later. Without it a take often begins at full voice and loses its first sound: "OpenAI" became "penAI". Choose words that don't begin any line.
+
+**4. Reject the bad takes.** First transcribe them all, with the time of each word, against `takes/lines-with-lead-in.txt`, which `takes.py` wrote. A speech-to-text skill does it. Compare what was said, not the spelling: a transcript may write "2020" for "twenty twenty". Never skip this: a take can drop a whole sentence and still sound finished. Then:
 
 ```bash
-uv run scripts/measure.py takes/7 takes/21 takes/42 --voice voice.wav --lines lines.txt
+uv run scripts/cut_lead_in.py takes/7 takes/21 takes/42 --out cut
+uv run scripts/measure.py cut/7 cut/21 cut/42 --voice voice.wav --lines lines.txt
 ```
 
-It marks takes that may be another person, have words missing or added, or hold a long silence. It compares pitch, not identity: two people with the same pitch look alike to it.
-
-Then transcribe every take that is left, one folder at a time (`--batch-audio-dir takes/7 --text-out takes/7/said.txt` in the audio.cpp skill's `run.py`), and compare it with its line. Compare what was said, not the spelling: a transcript may write "2020" for "twenty twenty". Never skip this: a take can drop a whole sentence and still sound finished.
+`cut_lead_in.py` leaves the takes as they are, and moves the times of the words too. `measure.py` marks takes that may be another person, have words missing or added, hold a long silence, stop talking halfway, or lost their first sound. It compares pitch, not identity: two people with the same pitch look alike to it.
 
 **5. Choose.** A line 3 semitones or more from the voice, for no reason in the story, is drifting: record it again with a calmer tag, such as `contemplation`. Start from the seed with the most good lines, so the delivery stays even, and replace only its bad lines with the same line from another seed. Among good takes, prefer a pitch near its neighbours and more `lift`, unless the line should be quiet. Even out the loudness when the takes are joined: `level` shows the difference in dB.
 
@@ -63,14 +64,16 @@ Then transcribe every take that is left, one folder at a time (`--batch-audio-di
 | You see | Do |
 |---|---|
 | Words, or a whole sentence, missing | Try another seed. If every seed does it, split the line. Lists counted aloud ("one, two, three") often end a take early |
-| `max_tokens` reached, or the take runs on | Try another seed. On a short line, look for a tag that does not exist. Don't raise the limit first |
+| `FIRST SOUND CUT?`, or a name without its beginning | The take has no silence before its first word. Often nothing is missing, but nothing here can prove it: a transcript repairs the first word. Record it with `--lead-in` |
+| `max_tokens` reached, or the take stops talking and goes on in silence | Is there a `long_pause` in the line? Take it out, and make that pause when the takes are joined: with one invented voice, on `q4_k`, it failed in 5 of 6 takes, and without it the lines were right. Another voice, on `bf16`, had no trouble with it. If there is none, try another seed: a line with `...` in the middle failed with some seeds, with and without a tag. On a short line, look for a tag that does not exist. Don't raise the limit first |
 | Another person speaks | Remove or change the emotion tag. `elation` and the `speed_*` tags are frequent causes |
 | Each block sounds like a different person | Too many tags. Use one emotion per line at most, or none and let the voice clip carry the tone |
 | A question falls flat | Change its emotion tag and keep the words: `confusion` with `expressive_high` worked where `enthusiasm` did not |
+| "It sounds like a machine" | Three causes, often together. The voice was invented: clone a real one that was released for it, see [find-a-voice](prompts/find-a-voice.md). Every sentence was recorded alone: record whole paragraphs in one take, and change only the pauses. The voice is dry, with digital silence around it: `scripts/room.py` puts it in a small quiet room |
 | Everything is calm but dull | The voice clip is flat. Make a livelier one: the takes copy it |
 | Everything reads as sad in an emotion reader | Not a fault by itself: a calm, low voice often does. Ask the person |
-| A name or an acronym is mispronounced | Respell it in `lines.txt` only: "A I", "Switch Two". Captions keep the real spelling |
-| Repetition, or long silences, in cloned batches | Add `-- --session-option higgs_audio_tts.reference_prefill_mode=exact` to `takes.py`. If it stays, `full` |
+| A name or an acronym is mispronounced | First hear or transcribe it as it is written: "OpenAI" was right in every take, and "Open A I" was read as two sentences. If it is wrong, respell it in `lines.txt` only: "Switch Two". Captions keep the real spelling |
+| Repetition in cloned batches | Add `-- --session-option higgs_audio_tts.reference_prefill_mode=exact` to `takes.py`. If it stays, `full` |
 
 More: [references/tags.md](references/tags.md) (all 43 tags and how they behaved) and [references/options.md](references/options.md) (temperature, seeds, limits).
 

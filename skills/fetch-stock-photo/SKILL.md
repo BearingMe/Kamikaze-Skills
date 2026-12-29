@@ -1,5 +1,5 @@
 ---
-name: next-fetch-stock-photo
+name: fetch-stock-photo
 description: Use when a video needs a still photo - a stock photo of an object, scene, place, person or event, a background, a historical or science picture - or when the user gives a pixabay.com, openverse.org or commons.wikimedia.org link, wants a draft picture from Bing Images or a watermarked stock preview, or asks for the credits and rights of the photos in a project.
 ---
 

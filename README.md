@@ -2,7 +2,7 @@
 
 > **Why "Kamikaze"?** It started as a throwaway pipeline for short, disposable video prototypes — spin one up fast, test the idea, burn it down, move on. It worked well enough that the tools outlived the prototypes.
 
-A collection of 20 reusable agent skills for filmmaking, fetching internet media, and running local audio/video/decision tools — packaged for [`npx skills`](https://github.com/vercel-labs/skills).
+A collection of 19 reusable agent skills for filmmaking, fetching internet media, and running local audio/video tools — packaged for [`npx skills`](https://github.com/vercel-labs/skills).
 
 ---
 
@@ -56,8 +56,6 @@ npx skills add BearingMe/Kamikaze-Skills --skill use-ffmpeg --skill use-remotion
 > npx skills add BearingMe/Kamikaze-Skills --skill use-audio-cpp --skill use-higgs-tts
 > ```
 
-> **Active sync note:** Folder names under `skills/` have already dropped the `next-` prefix, while several `SKILL.md` frontmatter `name:` fields still carry `next-` during the active sync with the Kamikaze project. Run `--list` to see the exact names the CLI currently matches.
-
 ---
 
 ## Remotion Caveats (`use-remotion`)
@@ -85,7 +83,6 @@ Keep in mind:
 |---|---|
 | [`use-audio-cpp`](skills/use-audio-cpp/SKILL.md) | Install, download, quantize, and run local audio models via `audio.cpp` (`audiocpp_cli`) |
 | [`use-crisper-whisper`](skills/use-crisper-whisper/SKILL.md) | Speech-to-text, verbatim transcripts, word-level timestamps, and SRT captions (needs `use-audio-cpp`) |
-| [`use-d3`](skills/use-d3/SKILL.md) | Fast local structured decisions, classifications, ratings, and frame triage via Ollama (`d3`) |
 | [`use-ffmpeg`](skills/use-ffmpeg/SKILL.md) | Inspect, cut, join, mix, level (LUFS), caption, reframe, and verify video/audio with FFmpeg |
 | [`use-higgs-tts`](skills/use-higgs-tts/SKILL.md) | Text-to-speech, voice cloning, and expressive tags with Higgs Audio v3 TTS (needs `use-audio-cpp`) |
 | [`use-jev-audio`](skills/use-jev-audio/SKILL.md) | Emotion analysis for narration and speaker profiling via Qwen-Audio-Jev / d1-Omni (needs `use-audio-cpp`) |

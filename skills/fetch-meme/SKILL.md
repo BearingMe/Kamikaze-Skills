@@ -1,5 +1,5 @@
 ---
-name: next-fetch-meme
+name: fetch-meme
 description: Use when a video or a script line needs a meme or a reaction - "find a meme for this line", "what meme fits this feeling", "find me clips of this meme" - or when a meme's name, meaning or usual use must be checked before using it, including Brazilian memes.
 ---
 

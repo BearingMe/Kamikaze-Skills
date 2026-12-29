@@ -10,9 +10,19 @@ First ask the user, if it is not known: the language, who is speaking (age, gend
 2. Cut a clean part of 8 to 12 seconds: one speaker, no music, whole sentences, in the mood of the narration. Make it a WAV: `ffmpeg -ss <start> -t 10 -i <file> -ac 1 -c:a pcm_s16le voice.wav`.
 3. Write exactly what is said in `voice.txt`, as heard, without tags.
 
+## Take a real one that was released for it
+
+The most natural narrator is cloned from a real person who recorded for this purpose. An invented voice can pass every measurement and still sound like a machine to a listener.
+
+1. Look for recordings made or donated for speech synthesis, with a written licence. [kyutai/tts-voices](https://huggingface.co/kyutai/tts-voices) collects several sets: its README says who recorded each, why, and the licence. Some are CC0 or CC BY. Expresso and EARS are for non-commercial use only: if the film may earn money, leave them out. A voice taken from a video, a film or an audiobook is not released for this, whatever the site says.
+2. Choose by **how** they speak, not only by who: a calm reading, somebody who guides a meditation, a story told to a child. The file names say it. Take four or five.
+3. Trim each to 8 to 12 seconds of whole sentences and write its exact words. A little noise in the clip comes back in every take.
+4. Record the same 30 seconds of the real script with each, its first and its last lines, on the model you will deliver with. Give them to the user with a letter each, and say which one you would hear first and why. They choose by ear.
+5. Keep the name, the licence and the address of the recording for the credits.
+
 ## Invent one
 
-Without a voice clip, each seed invents another person.
+Without a voice clip, each seed invents another person. Good for characters, short films, or when no real voice fits.
 
 1. Write one line of about 10 seconds, in the language of the narration and in its mood. Make it conversational: a neutral text gives a flat voice. Use at most one emotion tag, plus `pitch_low` or `pitch_high` if the user asked for a low or high voice.
 2. Record it with 6 to 8 seeds, on the model you will deliver with:

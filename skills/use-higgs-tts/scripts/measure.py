@@ -13,6 +13,8 @@
   speed     letters a second, pauses left out
   level     loudness of the speech in dB, against the middle of all takes
   silence   share of the take that is silent, and the longest pause inside it
+  FIRST SOUND CUT?   less than 50 ms of silence before the first word, so its beginning may be missing. A transcript of the take alone does not
+                     show it. Often nothing is missing, but only a take with --lead-in, or a person, can tell
 """
 import argparse, re, sys
 from pathlib import Path
@@ -23,6 +25,8 @@ import parselmouth
 def study(path):
     sound = parselmouth.Sound(str(path)).convert_to_mono()
     samples, rate = sound.values[0], sound.sampling_frequency
+    low = np.fft.rfftfreq(len(samples), 1 / rate)                       # a hum below any voice hides the pauses
+    samples = np.fft.irfft(np.fft.rfft(samples) / np.sqrt(1 + (60 / np.maximum(low, 1)) ** 16), len(samples))
     if sound.duration < .3 or np.abs(samples).max() < .01:
         raise ValueError("silent or almost empty")
     size = int(rate / 100)
@@ -33,7 +37,7 @@ def study(path):
     track = sound.to_pitch_ac(time_step=.01, pitch_floor=65, pitch_ceiling=400, voicing_threshold=.6)
     hertz = track.selected_array["frequency"]
     hertz = hertz[hertz > 0]
-    if len(hertz) < 20:
+    if len(hertz) < 8:
         raise ValueError("no clear voice")
     middle = np.median(hertz)
     hertz = hertz[(hertz > .55 * middle) & (hertz < 1.9 * middle)]      # octave mistakes
@@ -41,7 +45,7 @@ def study(path):
     talk = (loud[-1] - loud[0] + 1) / 100 - quiet
     return dict(seconds=sound.duration, pitch=middle, level=20 * np.log10(np.sqrt((level[level > np.percentile(level, 95) * .1] ** 2).mean())), lift=12 * np.log2(np.percentile(hertz, 95) / middle), talk=talk,
                 silence=100 * (1 - talk / (len(level) / 100)), pause=gaps.max() if len(gaps) and gaps.max() >= .12 else 0,
-                abrupt=level[-3:].max() > np.percentile(level, 95) * .3)
+                tail=len(level) / 100 - loud[-1] / 100, abrupt=level[-3:].max() > np.percentile(level, 95) * .3, sudden=bool((np.minimum(level[:5], level[1:6]) > np.percentile(level, 95) * .0316).any()))
 
 
 def main():
@@ -85,6 +89,10 @@ def main():
             notes.append("EXTRA WORDS OR NOISE?")
         if row["pause"] > 2:
             notes.append("LONG SILENCE")
+        if row["tail"] > 3:
+            notes.append(f"STOPS TALKING, THEN {row['tail']:.0f} s OF SILENCE")
+        if row["sudden"]:
+            notes.append("FIRST SOUND CUT?")
         if row["abrupt"]:
             notes.append("ENDS ABRUPTLY?")
         speed = "-" if np.isnan(row["speed"]) else f"{row['speed']:.1f}"

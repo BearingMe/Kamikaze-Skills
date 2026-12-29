@@ -1,5 +1,5 @@
 ---
-name: next-fetch-gif
+name: fetch-gif
 description: Use when a video needs a GIF - a reaction, a meme, an animated sticker or arrow with a transparent background, a science or history animation, 1990s web decoration - or when the user gives a giphy.com, tenor.com, gifcities.org or Wikimedia Commons link. Searches those sites without API keys, shows the results as a contact sheet, and downloads them as MP4 or GIF.
 ---
 

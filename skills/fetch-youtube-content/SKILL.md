@@ -1,5 +1,5 @@
 ---
-name: next-fetch-youtube-content
+name: fetch-youtube-content
 description: Use when something is needed from YouTube - finding videos, memes or reusable (Creative Commons) footage by words, listing a channel, its shorts or a playlist, reading a video's stats, comments or transcript, or downloading a video, a clip or its audio - or when the user gives a youtube.com or youtu.be link.
 ---
 

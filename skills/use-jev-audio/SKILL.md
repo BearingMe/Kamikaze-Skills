@@ -1,5 +1,5 @@
 ---
-name: next-use-jev-audio
+name: use-jev-audio
 description: Use when the emotion in a voice recording matters - finding abrupt mood jumps in a generated narration, comparing the mood of takes, or mapping which emotions a speaker uses for a voice or channel profile - with Qwen-Audio-Jev or d1-Omni through audio.cpp. Not for words, timing, pronunciation, or deciding whether a voice sounds good.
 ---
 
@@ -9,7 +9,7 @@ Jev listens to a voice and gives a probability to each of six emotions: anger, d
 
 **It gives hints, never verdicts.** A mark is a place for a person to listen. No mark proves nothing.
 
-You need the **use-audio-cpp** skill (it may be named `next-use-audio-cpp`), which installs and runs the models. `<tools>` is the workspace's tools folder. Script paths are relative to this skill's folder.
+You need the **use-audio-cpp** skill, which installs and runs the models. `<tools>` is the workspace's tools folder. Script paths are relative to this skill's folder.
 
 ## Before you start
 

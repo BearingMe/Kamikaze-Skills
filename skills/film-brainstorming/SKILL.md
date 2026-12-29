@@ -1,5 +1,5 @@
 ---
-name: next-film-brainstorming
+name: film-brainstorming
 description: Use when a video is only an idea, or not even that - "let's make a video about X", "I want a film for Y", "I need something to post" - or when the spec of a video has to be written, completed or changed before its script.
 ---
 

@@ -125,7 +125,7 @@ def cut(a, tools):
         for p in plan(a):
             text = Path(room) / f"{p['part']}.txt"
             text.write_text("".join(f"file '{made[s['shot']].as_posix()}'\n" for s in p["shots"]), encoding="utf-8")
-            tools.run("-f", "concat", "-safe", 0, "-i", text, "-an", "-vf", f"setpts=N/{a.fps}/TB", "-r", a.fps, *COLOUR, "-c:v", "libx264", "-crf", 16,
+            tools.run("-f", "concat", "-safe", 0, "-i", text, "-an", "-vf", f"setpts=round(N/{a.fps}/TB)", "-r", a.fps, *COLOUR, "-c:v", "libx264", "-crf", 16,
                       "-preset", "fast", "-pix_fmt", "yuv420p", "-movflags", "+faststart", p["file"])
     print(json.dumps({"made": [str(p["file"]) for p in plan(a)], "notes": sorted(notes)}, ensure_ascii=False, indent=1))
 
@@ -184,7 +184,10 @@ def look(p, a, tools, words):
     second = lambda i: f"{(p['first'] + i) / a.fps:.2f}"
     for i in range(1, len(small) - 1):                                                             # one frame that fits neither neighbour, when they fit each other
         if change[i] > 6 and change[i + 1] > 6 and float(np.abs(small[i + 1] - small[i - 1]).mean()) < min(change[i], change[i + 1]) * .35:
-            wrong.append(f"one wrong frame at {second(i)}, in {shot_at(i)}")
+            if part[i] > .35:
+                wrong.append(f"one wrong frame at {second(i)}, in {shot_at(i)}")
+            else:                                                                                  # the top of a bounce looks the same
+                notes.append(f"one frame at {second(i)}, in {shot_at(i)}, fits neither neighbour in a piece of the picture: the top of a bounce, or a mistake?")
     dark = np.array(light) < 30                                                                    # grain and compression move black a little
     planned = {s["shot"] for s in p["shots"] if s.get("asset", s.get("assets")) in ("-", [], "", None) and ("asset" in s or "assets" in s)}
     i, gaps = 0, {}

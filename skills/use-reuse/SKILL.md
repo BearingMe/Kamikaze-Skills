@@ -1,5 +1,5 @@
 ---
-name: next-use-reuse
+name: use-reuse
 description: Use when a voice recording is noisy and must be cleaned without changing the speaker - fan, wind, hiss, hum, traffic, room echo, clipping, phone or low-quality microphone sound - with NVIDIA RE-USE through audio.cpp, in any language. Not for cutting, pauses, equalizing, loudness, breaths, or separating a voice from music.
 ---
 
@@ -7,7 +7,7 @@ description: Use when a voice recording is noisy and must be cleaned without cha
 
 RE-USE removes noise from a recorded voice and gives back the same recording: same length, sample rate and channels. It only cleans. Cutting, equalizing and loudness are other steps, and they come after it.
 
-You need the **use-audio-cpp** skill (it may be named `next-use-audio-cpp`), which installs and runs the model. `<tools>` is the workspace's tools folder. Script paths are relative to this skill's folder.
+You need the **use-audio-cpp** skill, which installs and runs the model. `<tools>` is the workspace's tools folder. Script paths are relative to this skill's folder.
 
 ## Before you start
 

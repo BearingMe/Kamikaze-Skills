@@ -1,5 +1,5 @@
 ---
-name: next-use-audio-cpp
+name: use-audio-cpp
 description: Use when a local audio model has to be installed, downloaded or run through audio.cpp (audiocpp_cli) - text to speech, transcription, voice cleanup, emotion reading - or made smaller (quantized, q4_k, GGUF), or when audiocpp_cli is missing, crashes, hangs, or runs on the processor instead of the graphics card.
 ---
 

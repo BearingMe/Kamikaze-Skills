@@ -1,5 +1,5 @@
 ---
-name: next-fetch-x-content
+name: fetch-x-content
 description: Use when a post from X (Twitter) is needed - on screen in a video, as a quote or as a source - to get its text, author, date, numbers, photos and videos, draw a clean picture of it (also with a transparent background), fetch a whole thread, or read the replies, or when the user gives an x.com or twitter.com link.
 ---
 

@@ -1,127 +1,121 @@
 {
   "source": "C:\\Users\\gomes\\orca\\projects\\Kamikaze\\.agents\\skills",
   "hashAlgorithm": "sha256 over sorted relative posix file paths (UTF-8) + NUL + byte length (ASCII) + NUL + raw file bytes + LF; folder name excluded; __pycache__, *.pyc, *.pyo excluded",
-  "generatedAt": "2026-12-28T17:13:23.174823Z",
+  "generatedAt": "2026-12-29T21:13:16.782093Z",
   "skills": [
     {
       "originalName": "film-profiling",
       "currentName": "film-profiling",
       "originalHash": "sha256:ce273d02eeecbc97aeda770c166a5dc30dd85a5542ff8bae43d2fc961f39d6af",
-      "currentHash": "sha256:ce273d02eeecbc97aeda770c166a5dc30dd85a5542ff8bae43d2fc961f39d6af"
+      "currentHash": "sha256:9dc207662385a0b37f2e658462808d9f3143909f7af40cc06506aafe23776659"
     },
     {
       "originalName": "next-fetch-gif",
       "currentName": "fetch-gif",
       "originalHash": "sha256:b66acb84c6e0c1b1f59877a7bc7075341d9207fac5dd3403c78f6a91c6f0e509",
-      "currentHash": "sha256:b66acb84c6e0c1b1f59877a7bc7075341d9207fac5dd3403c78f6a91c6f0e509"
+      "currentHash": "sha256:9b4e5e4a348c4e94482d7887832060b76ea02ec493bcb58dcb30c84057bf66d0"
     },
     {
       "originalName": "next-fetch-meme",
       "currentName": "fetch-meme",
       "originalHash": "sha256:f68ad6fb590491e98445adc335bd52c9930973e80c6c155880b34a49c0e378a4",
-      "currentHash": "sha256:f68ad6fb590491e98445adc335bd52c9930973e80c6c155880b34a49c0e378a4"
+      "currentHash": "sha256:620c6ae035fb6281d9ae720a07f3f02987c83c5e4addc1c38bb9ec76dcf05399"
     },
     {
       "originalName": "next-fetch-stock-photo",
       "currentName": "fetch-stock-photo",
       "originalHash": "sha256:c0143c473e9e8e0fa6f292987ec4712539601f416ff46315db14fda69e73b8ad",
-      "currentHash": "sha256:c0143c473e9e8e0fa6f292987ec4712539601f416ff46315db14fda69e73b8ad"
+      "currentHash": "sha256:4001e9facfda8927633b28c826c85dcfa2f956121171d944020ff6e0fd84540e"
     },
     {
       "originalName": "next-fetch-x-content",
       "currentName": "fetch-x-content",
       "originalHash": "sha256:085463168b7432a083ff3efb45d8137a68315749c8299d6d3099d883f0384ebc",
-      "currentHash": "sha256:085463168b7432a083ff3efb45d8137a68315749c8299d6d3099d883f0384ebc"
+      "currentHash": "sha256:09d6e929a7bc103e4eaaeb6ca5f676617a3584b6767f60e8cf58d0e15a7ee21d"
     },
     {
       "originalName": "next-fetch-youtube-content",
       "currentName": "fetch-youtube-content",
       "originalHash": "sha256:21c121eade5ea536cc9ecaf2f7b4dfd9ec5f5e7b6632c692d4315b6d406ea9a4",
-      "currentHash": "sha256:21c121eade5ea536cc9ecaf2f7b4dfd9ec5f5e7b6632c692d4315b6d406ea9a4"
+      "currentHash": "sha256:735815cd790d4da10acb0a2649ad0fd0840d520ab10b6cfeb65d0ab85ff96ebb"
     },
     {
       "originalName": "next-film-brainstorming",
       "currentName": "film-brainstorming",
       "originalHash": "sha256:e9d4e84785ad621edccaafdd9e9e7de71f5bb3f36f9465c843c9127a1852edb7",
-      "currentHash": "sha256:e9d4e84785ad621edccaafdd9e9e7de71f5bb3f36f9465c843c9127a1852edb7"
+      "currentHash": "sha256:92c725075d9df84624d7ac73614abbf090b2d4c3089c5a38faeb78f4b24adcc7"
     },
     {
       "originalName": "next-film-development",
       "currentName": "film-development",
       "originalHash": "sha256:006842b98f252bb9ec9709a5fe0a6723858f88b7499ab8686a3b325bf0c91196",
-      "currentHash": "sha256:006842b98f252bb9ec9709a5fe0a6723858f88b7499ab8686a3b325bf0c91196"
+      "currentHash": "sha256:0c590ff5860e9fc3e63be9cf9be15689cead89ae62e0f11c81f779ad5f4f6eed"
     },
     {
       "originalName": "next-film-postproduction",
       "currentName": "film-postproduction",
       "originalHash": "sha256:f3195e154ebeea4995d96eedc7d2b44ecd1793be6ee14a2c4271273b4ddf2de7",
-      "currentHash": "sha256:f3195e154ebeea4995d96eedc7d2b44ecd1793be6ee14a2c4271273b4ddf2de7"
+      "currentHash": "sha256:4881bf24d868bae6281b71334960a4a81546cb5027dafc2a54b533523eeaf3bc"
     },
     {
       "originalName": "next-film-preproduction",
       "currentName": "film-preproduction",
       "originalHash": "sha256:f14b18787b10368779be248a09175ea3970d06baafb6e481c9e1002c605cd333",
-      "currentHash": "sha256:f14b18787b10368779be248a09175ea3970d06baafb6e481c9e1002c605cd333"
+      "currentHash": "sha256:99e856887e9ad8ef385986ce72f8b3d3bd77eca0c1ea47f378928d430a17be53"
     },
     {
       "originalName": "next-film-production",
       "currentName": "film-production",
       "originalHash": "sha256:c73fa27a18f8aa24fbde71c7cbf5913b0b15e6ac72840c3f57dccea8989b3760",
-      "currentHash": "sha256:c73fa27a18f8aa24fbde71c7cbf5913b0b15e6ac72840c3f57dccea8989b3760"
+      "currentHash": "sha256:16d438a6f3eca5c32b247556830a66159647b87f82a5c6dd529ad8efb636402f"
     },
     {
       "originalName": "next-use-audio-cpp",
       "currentName": "use-audio-cpp",
       "originalHash": "sha256:f64c39e537c22fde1a0423a7cff188948982d3ece5d7f7366b46c88379bea145",
-      "currentHash": "sha256:f64c39e537c22fde1a0423a7cff188948982d3ece5d7f7366b46c88379bea145"
+      "currentHash": "sha256:ea93e63504be59cc13c886baa4db7e75c1822f22fc412cf107bba09a805d1cc9"
     },
     {
       "originalName": "next-use-crisper-whisper",
       "currentName": "use-crisper-whisper",
       "originalHash": "sha256:0e6b7c6ecf25eb785b7b4bf6ab48e4a67edf93f0f30b6323e4ed7a09cab0c942",
-      "currentHash": "sha256:0e6b7c6ecf25eb785b7b4bf6ab48e4a67edf93f0f30b6323e4ed7a09cab0c942"
+      "currentHash": "sha256:46dfd1574e55015c98b0550d357663f3a0c2e612013b59af1d620f009b73fe01"
     },
     {
       "originalName": "next-use-ffmpeg",
       "currentName": "use-ffmpeg",
       "originalHash": "sha256:aef69b378564712c2738bfb47a5a1c53b99e4a322ed721937185667cd3872be3",
-      "currentHash": "sha256:aef69b378564712c2738bfb47a5a1c53b99e4a322ed721937185667cd3872be3"
+      "currentHash": "sha256:7f850d58a7b9694ffdb55907931b1a1a49fcdfc30e20f2593c66277207de3f91"
     },
     {
       "originalName": "next-use-higgs-tts",
       "currentName": "use-higgs-tts",
       "originalHash": "sha256:7c4253d97c2c27d044cc49bb068c2d1c24604d8c984ffba8000573f6e771cc89",
-      "currentHash": "sha256:7c4253d97c2c27d044cc49bb068c2d1c24604d8c984ffba8000573f6e771cc89"
+      "currentHash": "sha256:d35e7365cd34858657c1c00f6b5b8efa7f15bf4fc64c002cf72013c8abb7e7c8"
     },
     {
       "originalName": "next-use-jev-audio",
       "currentName": "use-jev-audio",
       "originalHash": "sha256:5e17888be796ece1809a1e173e965d76f6472f96c68d7a601e5000b31d81d7d2",
-      "currentHash": "sha256:5e17888be796ece1809a1e173e965d76f6472f96c68d7a601e5000b31d81d7d2"
+      "currentHash": "sha256:039584846f7bacc0684ffb6dcc130fe29337c137603fc13927329b6559368a79"
     },
     {
       "originalName": "next-use-manim",
       "currentName": "use-manim",
       "originalHash": "sha256:d0ff01c23f3f1b23ef3516840082189b06f2b50428894d2b4ac5ffca2b6ad1d5",
-      "currentHash": "sha256:d0ff01c23f3f1b23ef3516840082189b06f2b50428894d2b4ac5ffca2b6ad1d5"
+      "currentHash": "sha256:6ad81b89c4f9a46fd2f15499818a2c449369c4ef52585a9907f9c3c740c95693"
     },
     {
       "originalName": "next-use-remotion",
       "currentName": "use-remotion",
       "originalHash": "sha256:a07e92375edafac24aeaf3dc0ac4260a5099107ec849f0bac2ba30b1f4e33e35",
-      "currentHash": "sha256:a07e92375edafac24aeaf3dc0ac4260a5099107ec849f0bac2ba30b1f4e33e35"
+      "currentHash": "sha256:4edd5fc78d53a63c7a44fc71fa4eb87b299760b8af2c0e8cd5947d5c6dc993ef"
     },
     {
       "originalName": "next-use-reuse",
       "currentName": "use-reuse",
       "originalHash": "sha256:d95d30ae492206e4b64ef5e579dc62b87d4c3adb6bb9d90216661ebb85ca373f",
-      "currentHash": "sha256:d95d30ae492206e4b64ef5e579dc62b87d4c3adb6bb9d90216661ebb85ca373f"
-    },
-    {
-      "originalName": "use-d3",
-      "currentName": "use-d3",
-      "originalHash": "sha256:95651584528dab1fb03707e37aae5ac07ecf86da83ce76918abd3fbf3dcb6c1c",
-      "currentHash": "sha256:95651584528dab1fb03707e37aae5ac07ecf86da83ce76918abd3fbf3dcb6c1c"
+      "currentHash": "sha256:13f9e6f74cc2167518fc34ad24f231316c8ed28072e3827f31e29b6006321eb8"
     }
   ]
 }

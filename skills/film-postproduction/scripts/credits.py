@@ -94,7 +94,10 @@ def main():
         rights = " ".join([row["Author and rights"]] + [who for who, _ in found])
         if found and (LIMITED.search(rights) or not OPEN.search(rights)):
             closed.setdefault(row["Author and rights"][:140], []).append(name)
-    look += [f"no open licence, or one with limits: {', '.join(names)}: {rights}" for rights, names in closed.items()]
+    if a.text and closed:                                                                          # the whole list is printed without --text
+        look.append("no open licence, or one with limits: " + ", ".join(n for names in closed.values() for n in names))
+    else:
+        look += [f"no open licence, or one with limits: {', '.join(names)}: {rights}" for rights, names in closed.items()]
     clock = lambda s: f"{int(s) // 60}:{int(s) % 60:02}"
     lines = [f"{', '.join(dict.fromkeys(clock(t) for _, t in uses if t is not None)) or 'sound'} {who}. {link}".replace("..", ".") for (who, link), uses in out.items()]
     if not a.text:
@@ -115,7 +118,10 @@ def main():
         print(f"{len(text)} characters" + (f" of {a.limit}" if a.limit else ""))
         if a.limit and len(text) > a.limit:
             look.append(f"the text is {len(text) - a.limit} characters too long")
-        look = look + [f"not named: {g}" for g in gone]
+        look = [f"not named: {g}" for g in gone] + look
+        kinds = sorted({k.upper().replace("-", " ", 1) for who, _ in out for k in re.findall(r"\bCC[ -]BY(?:-[A-Z]{2})*(?: \d\.\d)?", who, re.I)})
+        if kinds and "creativecommons.org" not in text:
+            look.insert(0, f"{', '.join(kinds)}: give the address of each licence too, such as https://creativecommons.org/licenses/by/4.0/")
     print("\nLOOK\n" + "\n".join(f"- {x}" for x in dict.fromkeys(look)) if look else "\nnothing to look at")
 
 

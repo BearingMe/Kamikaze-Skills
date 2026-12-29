@@ -17,11 +17,11 @@ Kamikaze-Skills/
 └── skills/                # Standard `npx skills` container directory
     ├── fetch-*/           # Internet content skills (5)
     ├── film-*/            # Filmmaking pipeline skills (6)
-    └── use-*/             # Local tool skills (9)
+    └── use-*/             # Local tool skills (8)
 ```
 
-Current skill groups (20 total):
-- **`use-*` (9):** `use-audio-cpp`, `use-crisper-whisper`, `use-d3`, `use-ffmpeg`, `use-higgs-tts`, `use-jev-audio`, `use-manim`, `use-remotion`, `use-reuse`
+Current skill groups (19 total):
+- **`use-*` (8):** `use-audio-cpp`, `use-crisper-whisper`, `use-ffmpeg`, `use-higgs-tts`, `use-jev-audio`, `use-manim`, `use-remotion`, `use-reuse`
 - **`fetch-*` (5):** `fetch-gif`, `fetch-meme`, `fetch-stock-photo`, `fetch-x-content`, `fetch-youtube-content`
 - **`film-*` (6):** `film-brainstorming`, `film-development`, `film-preproduction`, `film-production`, `film-postproduction`, `film-profiling`
 
@@ -30,7 +30,7 @@ Current skill groups (20 total):
 1. **Follow `npx skills` structure.**
    - Every skill lives at `skills/<name>/SKILL.md`, with optional `scripts/`, `references/`, and `assets/` subfolders.
    - `SKILL.md` must start with YAML frontmatter containing `name` and `description`.
-   - When preparing a skill for publishing, its frontmatter `name:` must match its folder name under `skills/` (note: right after the initial copy, `next-` was stripped from folder names while contents were left untouched, so some `SKILL.md` files still have `next-` until edited).
+   - Every skill's frontmatter `name:` must match its folder name under `skills/`.
 2. **Keep skills project-agnostic.**
    - Do not hardcode `.agents/skills/...`, local repo paths, personal usernames, or project-specific filenames.
    - Resolve helper files relative to the skill directory and accept workspace/tool paths as explicit inputs.

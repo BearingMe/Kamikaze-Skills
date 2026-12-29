@@ -1,111 +1,145 @@
 ---
-name: "film-profiling"
-description: "Use when building or correcting the profile of a channel, creator or video style so new videos can be made like it: 'profile this channel', 'make videos like X', or when a video made from a profile got a review and the profile must learn from it."
+name: film-profiling
+description: Use when new videos should be made like existing ones - "profile this channel", "make videos like X", "I want this style", "save this film as a profile", a preset or guide for a series - or when a video made from a profile was watched, praised or rejected and the profile must learn from it.
 ---
 
 # Film profiling
 
-A profile is a set of rules that lets someone who never saw the channel make a new video in its style. **Reading the channel only gives a first draft. The profile is proven by making videos with it and correcting it after each review.**
+A profile is what all the films of one line have in common, written so that somebody who never saw them can make the next one. The other film skills leave their decisions to somebody else: the profile is where the answers are.
 
-| Step | Make | What it proves | Stop for the user |
-|---|---|---|---|
-| 1. Analyze | draft profile | nothing yet | show the rules, ask what is wrong |
-| 2. Copy one | the same story as one real video, in your own words | the look: pictures, cuts, captions, sound | review |
-| 3. Create one | a new theme, no original to lean on | the script and the voice | review |
+**A profile is a draft until a film on a new theme, made from it alone, is approved.** Watching videos gives rules that look right. Only making a film shows which ones are missing.
 
-After each review, do [Learn from the review](#learn-from-the-review). If the user is in a hurry, ask fewer questions, but keep both videos. Say "draft profile" until the video from step 3 is approved.
+## Where to start
 
-## 1. Analyze
-Ask first, in one go: the language, which videos count (shorts, long ones, a series), what must **not** be copied, and where the profile is saved (unless the workspace already says). Look up the rest yourself.
-
-- **Pick:** the most watched and the least watched, at least 3 of each. What only the good ones do is the useful part. Compare videos of similar age, since old ones had longer to collect views. A small channel: use all of them. No view counts: ask the user which are good.
-- **Script:** transcripts. Opening, order of parts, where jokes sit, how it ends, words per video. Leave inserted clips' lines out of the narrator's samples.
-- **Story:** write one line on *why the viewer keeps watching* (who it follows, what each event causes). A list of habits without this yields scripts that are a list of facts.
-- **Pictures:** look at frames, at least 4 per second on one whole video, then confirm on two more. Scene detection alone misses crossfades, flashes, and characters laid over footage. Note for each shot: what it shows, the word it lands on, moving or still.
-- **Cuts and effects:** write *where* each kind happens, not only how often. "A flash at each new part" and "a flash on every cut" are different videos.
-- **Captions:** words at a time, font, size, colour, position, when they disappear.
-- **Sound:** loudness (ffmpeg `ebur128`), and where a clip speaks instead of the narrator. List the effects you suspect and ask the user to listen.
-- **Voice:** `scripts/voice_stats.py` (in this skill's folder) on the audio. Music and clips under the voice hide pauses, so treat a mixed track as a hint. Then measure the delivery with `scripts/voice_delivery.py` on at least 5 videos, and save the range as the target (see [Delivery](#delivery)). "Calm and warm" cannot be checked; numbers can.
-- **Mood:** if a tool that labels emotion in audio is available, run it on the same videos. Save the usual mood, the ones the narrator visits, and how much it changes from phrase to phrase. Leave out inserted clips. Compare the new voice with it: a voice stuck in one mood when the narrator varies is a difference to show the user.
-
-Mark each rule **measured**, **guess**, **on trial** (changed after a review, not reviewed again yet) or **approved**. Only the user's review makes a rule approved.
-
-## 2. Copy one
-Choose a typical video, not the biggest hit. Keep its facts and order, write new sentences, and find your own pictures and clips. Never clone a real person's voice without that person's permission: use a preset or a voice the user has the rights to.
-
-Before building the video, read its first lines with two or three voices and let the user pick. Save the winner's recipe.
-
-Compare the result with the original, side by side. List every difference before the user has to.
-
-## 3. Create one
-Pick a new theme and write it from the profile alone. Before writing, find one real story with a person in it, and study one well-known video for its structure, not its lines. Each gap you had to fill by guessing is a missing rule: note it.
-
-## Learn from the review
-1. **Lock what was approved.** Its rules and values stay the same in the next version, even if you see an improvement. Only its timing follows a new voice or script.
-2. **Find the cause of what failed by comparing** the rejected version with an approved one: settings first, then measurements. No approved one, or a script on another theme? Compare with the real videos. If a low score comes without a reason and the comparison shows none, ask one question.
-3. **Change only that part.** Keep the older version.
-4. **Send it for review again.** Until then the new rule is marked "on trial".
-5. **Write it into the profile now,** as the rule and its value, not as the story of what happened. Replace the wrong rule instead of adding a second one.
-
-"Use the voice from before" means its exact recipe: engine, model, voice reference, seed, sampling settings and tags. Regenerate one old line first; if it does not match the old file, the recipe is incomplete.
-
-## What a profile must hold
-Values and working files carry over to the next video; descriptions do not.
-
-| Part | Save |
+| You have | Read |
 |---|---|
-| Voice | full recipe, tags as used, words that needed respelling, target pace and pauses, delivery targets for each language, one approved audio file |
-| Script | story rule, order of parts, length in words, real samples, limits |
-| Pictures | layouts, shot length, what moves, where each kind of cut happens |
-| Sound | each effect, where it is allowed, how loud |
-| Captions | exact style values |
-| Assets | reusable clips, with an index: what each shows and when to use it |
-| Code | the render scripts of an approved video, with their tests |
+| videos of a channel, a creator or a series | [prompts/study-videos.md](prompts/study-videos.md) |
+| a finished film that the user likes | [prompts/from-a-film.md](prompts/from-a-film.md) |
+| a review of a film that was made with a profile | [prompts/learn-from-a-review.md](prompts/learn-from-a-review.md) |
+| only wishes | Make one film with the film skills first. Then the second row |
 
-## Narration
-```bash
-uv run scripts/voice_stats.py approved.wav new.wav            # pace, pauses and pitch side by side
-uv run scripts/voice_stats.py take.wav --words 48             # adds words per second
-```
+## Needs
 
-- One emotion per block. A new tag on every sentence makes the voice jump.
-- Make several takes of each block and choose; one take is a lottery. Check the words by transcribing.
-- Speed: a finished take may be sped up by up to 10%, pitch unchanged (`atempo=1.08`), when its `syl/s` is below the target. Rescale the word times with it. If it is still too long after that, cut words.
-- Dead air: shorten silences by meaning, short between phrases and longer before a punchline. The same pause everywhere sounds like reading.
-- Aim for the approved voice's numbers, with little pitch change between blocks.
+- `uv` and FFmpeg. The paths of scripts here are relative to this skill's folder.
+- **The folder of the profile.** Does the workspace say how its profiles are laid out? Then its files hold what `guide.md` and `sources.md` hold below, and `decisions.md` and `targets.json` are added at the top. If nobody named a folder, ask.
+- **What only the user knows.** Ask it all at once, with your suggestion first, and look up the rest yourself:
+  - the language of the new films. It can be another one than in the videos
+  - what they love in these videos, and what must never be copied
+  - which videos count, if the channel makes more than one kind
+  - who speaks in the new films, and what the user can film, record or draw
+  - their own themes, and the name of the line
 
-## Delivery
-How the voice says it, not only how long it takes. Measuring a real person's delivery is fine. Giving their audio to a voice tool is cloning.
+They want no questions, or "do it on your own"? Then choose, mark it `chosen`, and put it under **Open** in the guide.
+
+## What a profile holds
+
+| File | Holds |
+|---|---|
+| `decisions.md` | one answer for every decision that the film skills ask for |
+| `guide.md` | what does not fit in a table: the story, the manner, the look, the sound |
+| `sources.md` | the videos: address, date, views, what each one taught, what was left out and why |
+| `targets.json` | the usual numbers, to compare each new film with |
+| `voice/`, `scripts/`, `assets/` | files that work, not descriptions: an approved voice with its recipe, code that draws the look, clips and fonts with their rights. Each folder has a `README.md` |
+| `references/` | sheets and transcripts of the two or three videos nearest to the new films. A look is seen, not read. Only to study: nothing of it goes into a film |
+| `example/` | the script, the shots and the sound of an approved film, if there is one |
+
+**`decisions.md`.** `form.py` writes it with every row that the film skills of this workspace ask for:
 
 ```bash
-uv run scripts/voice_delivery.py real_1.wav real_2.wav approved.wav new.wav
-uv run scripts/voice_delivery.py new.wav --sentences          # where it goes wrong
+uv run scripts/form.py new <profile>/decisions.md --name "<name>"
+uv run scripts/form.py check <profile>/decisions.md
 ```
 
-Speed and endings need the word times from a transcription, saved as `new.json` beside `new.wav`. `--help` gives the format and what each column means.
+Two answers in one row, such as a length from the user and a limit from you, become two rows: `Length, target` and `Length, limit`. A row that no skill asks for, such as `Music`, may stay. What a licence forbids is a decision too.
 
-| The user says | Look at | Try |
-|---|---|---|
-| too upbeat, too excited | `pitch` and `move` above the target | a calmer, lower reference clip |
-| flat, robotic, reading | `lift` below the target | a more conversational reference clip |
-| slow, dragging | `syl/s` below, `silence` above | shorter pauses, a faster reference clip, then up to 10% more speed |
-| choppy, every line sounds like the last | `silence` above; short sentences in a row in `--sentences` | join sentences with commas in the script |
-| "something is off" | all of it, against an approved take, then a real video | the column that is furthest away |
-| foreign accent, wrong word | nothing here measures it | ask the user; a native voice |
+The `From` of each row begins with a mark. In the guide, a paragraph or a list has one, and a line that differs has its own:
 
-- **Compare inside one language.** Speed changes from language to language, so each one needs its own targets.
-- **Pitch height is the speaker's own.** Match `lift`, `move`, `syl/s` and `silence` to the real videos. Move `pitch` only if the user finds the voice too high or too low.
-- **Calm is not flat.** Low `move` with low `lift` is dull. Choose the reference clip by both.
-- `ending` and `closed` describe a voice, they do not judge it: an approved take can close every sentence. They matter when a question that expects yes or no ends low.
-- To set the tone, record a neutral passage in the target language with the tone tags, measure several, and use the best as the reference for a script without tags.
-
-The numbers find the difference. Only the user's ear approves it.
-
-## Common mistakes
-| Mistake | Instead |
+| Mark | Means |
 |---|---|
-| Calling the profile ready after the analysis | make both videos first |
-| Copying a habit everywhere because it was seen | write where it happens |
-| Turning one remark into an absolute rule | write what was said, and where it applies |
-| "It sounds better now" | if you cannot hear or watch, say so and give the numbers |
-| Fixing the approved parts too | change only what failed |
+| `measured` | counted or seen in the videos. Your own reading, such as "people know this thing", gets `by eye` behind it. Say in how many of those where you looked: `measured, 6 of 7`. A video of which you saw the two ends says nothing about its middle |
+| `guess` | you believe it and nothing proves it |
+| `user` | they said it about the line. Said about one film: `user, for <film>` |
+| `chosen` | you decided it for them |
+| `on trial` | changed after a review, and not seen again yet |
+| `approved` | the user watched it and said yes, with the date |
+| `each film` | asked again for every film |
+
+**`guide.md`** has these parts. Leave one out only if these films have nothing of it, and say so in one line.
+
+```markdown
+# Guide: <name>
+**Status:** draft | proved by <film>, <date>
+
+## Why people watch
+<who or what the viewer follows, and what they wait for, in one line. Then the maker's promise, such as "only hand tools", and the promise of the new line>
+
+## Which stories fit
+<the test that a theme must pass, three themes that pass it, one that does not and why>
+
+## How a film goes
+<the parts in order, with their usual times. For each: what happens, and what makes the next part necessary>
+
+## How it talks
+<rules, each with a real line, word for word. No voice? Then the words on screen, or how it does without>
+
+## Pictures
+<what they show, framing, colours and letters as values, what is never shown>
+
+## Movement and cuts
+<what moves and how fast. Each kind of change, and where it happens>
+
+## Words on screen and captions
+## Sound
+<voice, music, effects, silence: which, where, how loud>
+
+## Never
+<what these films never do. What belongs to the channel, and what the new films have in its place>
+
+## Open
+<questions for the user, each with the answer that counts until they give one. What only they can film, record or draw, and how>
+```
+
+**Write a rule so that a stranger can do it:** the value and the place. "A white flash of 0.3 s on the first frame of each new part" is a rule. "Uses flashes" gives a flash on every cut. A number is a range. What these films never do is a rule too: no music, no face, no greeting. **Before you write "always" or "never", look for one exception** in every video.
+
+## Work
+
+**1. Draft.** Follow the prompt from the table above.
+
+**2. Check.** Run `form.py check`, and every command that the profile gives, exactly as it is written there. Then a fresh agent, if you can start one, with [eval/check-profile.md](eval/check-profile.md). It gets the profile, a theme, and one video that you never used, with its numbers, sheets and words in a folder of its own: make them without looking. It gets nothing about how you worked. A profile from the user's own film has no such video: then only its part 1. Each thing it had to guess is a missing rule. Fix those, and say what stays open. If you cannot start an agent, do it yourself and say that it was not independent.
+
+**Stop.** Give the path and a short summary: why people watch, the five rules that matter most, what is a guess, and what you could not judge. You cannot hear: name the seconds of one video where the user should listen. Say "draft", say which three rules are most likely to be wrong, and ask what is. Does the line have a narrator and no voice yet? That comes next.
+
+**3. Remake one.** The same story as one typical video, not the biggest hit, in new sentences and with your own pictures. It proves the look and the sound, because the original is there to compare with. It is a test, not for publishing. Does the user have to film it? Then one part of it is enough.
+
+**4. Make one.** A theme that the line never had. It proves the story and the voice.
+
+Both go through the film skills, from film-brainstorming on, with their stops. The film's `decisions.md` starts as a copy of the profile's, with the profile under `From`. In step 3 the video itself answers the questions of the spec.
+
+Before the user watches either one, compare it with the real videos and list the differences yourself:
+
+```bash
+uv run scripts/pictures.py measure film.mp4 --against <profile>/targets.json
+uv run scripts/voice_delivery.py narrator.wav --against <profile>/targets.json --as <language>
+```
+
+The voice must be the narrator alone. Other people in it change every number: `voice_delivery.py lead.wav --skip 12.5-18,40-44 --out narrator.wav` cuts them out.
+
+Inside the numbers means that it belongs to the line, not that it is good: the weak videos are inside too.
+
+After each review, follow [prompts/learn-from-a-review.md](prompts/learn-from-a-review.md). Is the user in a hurry? Ask less, but keep both films.
+
+## When it goes wrong
+
+| They say, or you see | Usual cause |
+|---|---|
+| "It is all correct, and boring" or "disconnected" | the guide has the order of the parts, not what makes the next one necessary |
+| An effect is far too strong, or too weak | its value was a guess. Measure it in the real videos. After that, the user's taste wins over the channel |
+| "It doesn't feel like them", and the pictures are right | movement and sound are missing from the guide: stills where they had footage, silence where they had effects |
+| The same trick on every cut | the rule says how often, not where |
+| The approved voice cannot be made again | it was described, not saved. The recipe is the clip, engine, model, seed, options and the text as it was given |
+| A voice is right in one language and drags in another | targets are for one language only |
+| What the best videos have in common does not help | the views were too few or the videos of another age. `pick.py` warns about it |
+
+## Rights
+
+A style can be learned. A voice, a face, a name, a logo, a character, sentences, footage and music belong to somebody. Measuring a voice is fine. Cloning it needs that person's consent. The new films never pretend to be the channel. Transcripts and clips from others stay on this computer.

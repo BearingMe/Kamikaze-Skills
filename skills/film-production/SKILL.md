@@ -1,5 +1,5 @@
 ---
-name: next-film-production
+name: film-production
 description: Use when a video has its script, shots and assets approved and the real thing has to be made - the final voice, the cut of a person's recording, the finished pictures of each part at full size - or when one part, one shot or one line of a film has to be remade or fixed after somebody watched it.
 ---
 
@@ -37,12 +37,28 @@ The sample approved in preproduction already answers most of them. Before the vo
 
 | Lead | Do |
 |---|---|
-| A generated voice | the best model, the approved voice, three takes of each line. Keep the take with the right words, then the one nearest to its neighbours in mood and pitch. Record again only the lines that failed. Join them with the voice script of the FFmpeg skill |
+| A generated voice | the best model, the approved voice, three takes of each line, in whole paragraphs: sentences recorded one by one sound like a machine. Keep the take with the right words, then the one nearest to its neighbours in mood and pitch. Record again only the lines that failed. Then see below |
 | A person's recording | see below: keep the last whole reading of every sentence, and cut out the rest |
 | A song | the final file. No cuts, unless the script has them |
 | Sounds or the picture | the times of the script. There is no track to make: go to the times |
 
 **Pauses** come from the script and the decisions. Without them, start with 0.3 s inside a sentence, 0.45 s after it and 0.6 s between parts. A calm film needs more.
+
+**A generated voice.** Write `plan.txt`: every take in the order of the film, with the silences of the script, and the clips of real people where they speak. Then:
+
+```bash
+uv run scripts/narration.py --plan plan.txt --script speech.txt --out lead.wav --tail 12 --room <room script of the speech skill>
+```
+
+```text
+voice/p01.wav 0
+voice/p02.wav 1.6 after sell. 1.4
+clip voice/interview.wav 1
+```
+
+A number is the silence before that recording. `after sell. 1.4` is the silence after the sentence that ends with "sell." The narrator's other pauses stay as they were spoken, unless you say otherwise: `--sentence 1.1` makes the middle pause between sentences 1.1 s and changes the others in proportion, which was right in a slow documentary, and `--inside 0.3` shortens the longer ones inside a sentence. The script makes narrator and clips equally loud, removes hiss, and cuts no word.
+
+Beside each take it needs its words with their times. `speech.txt` is the text of the script, from the `measure.py --voice` of the film-development skill: it gives the words their spelling and the full stops where sentences end. Read what it prints about them, because a word that was said wrong hides there, and read every `LOOK`. Without `--room` the silences are digital, and are heard as holes unless another sound lies under them. `--help` has the rest, such as last words that go away softly.
 
 **A person's recording.** Write down its words without a script, so that you get what was really said. Then:
 
@@ -58,12 +74,12 @@ The paths are relative to this skill's folder. `find` looks for every reading of
 
 **Check every line of a voice,** and look at the numbers, not only at the marks. The speech skills of the workspace have scripts for it:
 
-- **Words:** transcribe the final track and compare it with the script. Most marks are only spellings, such as 1969 or a name. A real one can hide among the small ones: read them all, and look at how long the word lasts.
-- **Mood, pitch and level:** no line may sound like another person beside its neighbours.
+- **Words:** transcribe a copy of the final track, not only the takes, and compare it with the script. A copy, because the transcript is written beside the file and would replace `lead.json`. Over a long silence, such as after the last word, a recogniser invents words and breaths: end the copy half a second after that word (`narration.py` prints the command), and trust the level it prints for the rest. **The first word of a take is not proved by any transcript:** a recogniser repairs it. "penAI" was written down as "OpenAI", and "One" and "For" without their first sound looked right even in the joined track. If `narration.py` finds no silence before it, listen to it or record that take again with a sentence before it, which is cut away. The speech skill may have a way to do it. Most marks are only spellings, such as 1969 or a name. A real one can hide among the small ones: read them all, and look at how long the word lasts.
+- **Mood, pitch and level:** no line may sound like another person beside its neighbours. A narrator and the clip of an interview must be equally loud: measure the LUFS of each piece, and soften sudden loud words in the clip. `narration.py` does both.
 
 **Too long for the limit?** Shorten pauses first. Then say what could go. Never speed up a voice or drop a sentence without asking.
 
-**Leave it as `lead.wav`,** one file as long as the whole film, with silence where nobody speaks and under the credits, and its words in `lead.json`: `[{"word", "start", "end"}]`. They are spelled as in the script, also where the voice was given another spelling to say them right.
+**Leave it as `lead.wav`,** one file as long as the whole film, with nothing but the quiet of the room where nobody speaks and under the credits, and its words in `lead.json`: `[{"word", "start", "end"}]`. They are spelled as in the script, also where the voice was given another spelling to say them right: `--script` does it.
 
 **Then the times.** Run the draft again with this track, with the `draft.py` of the film-preproduction skill, into a new folder. Copy its `times.json` beside the script. Look at its warnings and its sheets: a shot may now be too short to understand, or longer than its clip. Fix that in `shots.md`. Scripts in `make/` that still read the voice or the times of the draft must read these, and a second typed by hand in them is now wrong.
 
@@ -81,9 +97,9 @@ Take the hardest part: the most movement, or something that the sample did not s
 - **Everything that happens inside a shot follows a word,** or a part of the shot's length. Never a second typed by hand: when a line is recorded again, it would be wrong. Let the program also print when each thing happens: the next stage puts sounds there.
 - **An approved picture or sample settles the look, not the clock.** If something in it must follow a word, draw it again from its original files, the same but for the time.
 - **A clip:** find its good seconds before you use it, without a cut or a smeared face, and write them in the program. One with 25 frames a second repeats some in a film with 30: play it 1.2 times faster, unless somebody is seen speaking.
-- **What you may change alone:** the framing, the size, another second of the same clip. Say it at the stop. Another picture, other words, or something left out: ask first.
+- **What you may change alone:** the framing, the size, another second of the same clip, a colour that your own work spoiled. Say it at the stop. Another picture, other words, or something left out: ask first.
 - **Frames:** a shot starts at the frame `round(start × fps)`, counted from the start of the film. Don't add up lengths: the rounding grows.
-- **Look at the first, the middle and the last frame of every shot at full size** before you render. The last frame is where a movement cuts off a head or uncovers an edge.
+- **Look at the first, the middle and the last frame of every shot at full size** before you render. The last frame is where a movement cuts off a head or uncovers an edge. A movement that goes too far and comes back does it at its farthest point: look at that one too.
 - **Somebody is seen speaking?** Then the picture comes from the same second of the recording as the sound. Don't work it out by hand: `lips.py` finds it, also when pauses were cut, and later compares the finished part.
 - **Labels and small words** are read on a phone. Make them as large as the picture allows.
 - Pictures show what they claim. Another machine, place or year than the one in the script says so, in letters as easy to read as the claim.
@@ -106,25 +122,27 @@ uv run scripts/parts.py watch --times times.json --parts parts --lead lead.wav -
 When the one part is approved, make all the others with the same program, as many at a time as the computer takes. Leave the approved part alone.
 
 1. Run `check` on all the parts, and `lips.py` where somebody speaks. Look at every sheet, at `seams.jpg` and at `jumps.jpg`.
-2. Give the sheets to a fresh agent with [eval/check-parts.md](eval/check-parts.md). Fix what is serious.
-3. Make `watch.mp4` with all the parts.
+2. If the film gets captions in the picture, lay them over the parts once, in a copy, and look at one frame of each. A signature under a caption is cheap to move now.
+3. Give the sheets to a fresh agent with [eval/check-parts.md](eval/check-parts.md). Fix what is serious, and the small faults that need no new picture. Look again yourself at what you changed. List the rest at the stop.
+4. Make `watch.mp4` with all the parts.
 
 **Stop.** Give its path, the faults that you fixed, those that you left, and what nobody has judged yet.
 
 ## Corrections
 
-Change what was named, and nothing else. Then `check` that part again, with the ones beside it.
+Change what was named, and nothing else. Then `check` that part again, with the ones beside it, and make `watch.mp4` again. Stop, unless they already said that it is approved with these changes. What they answered goes in `decisions.md`, an approval in `parts.md`.
 
 | They say | Do |
 |---|---|
 | a picture is wrong, ugly or hard to read | change that shot, make its part again |
-| another picture there | new rows in `assets.md` and `shots.md` first |
-| a line sounds wrong | record that line, join the track, make the times again. Only the part whose shots changed length has to be made again: the others only start earlier or later |
+| another picture there | change its row in `assets.md` and in `shots.md` first |
+| a line sounds wrong | record that line, put it in the plan, and join the track with `--keep-times <the old lead.json>` and `--length <the old length>`: every sentence starts when it did. Make the times again, and only the parts with a cut inside the new line |
+| the voice is wrong, but the rhythm is right | short samples of the same passage first, and they choose by ear. Then join them with `--keep-times <the old lead.json>`: every sentence starts where it did, a faster speaker gives more silence, and the shots keep their length |
 | other words, or another order | the script is the user's: revise it with the film-development skill, then as above |
 
 ## Leaves
 
-`lead.wav`, `lead.json`, `times.json`, `parts/01.mp4`..., `make/` and `parts.md`, beside the script, and `cut.md` if a recording was cut. `watch.mp4`, `sheets` and the drafts can be deleted.
+`lead.wav`, `lead.json`, `times.json`, `parts/01.mp4`..., `make/` and `parts.md`, beside the script, with `plan.txt` and the chosen takes, or `cut.md` if a recording was cut. `watch.mp4`, `sheets` and the drafts can be deleted.
 
 ```markdown
 # Parts: <short name>

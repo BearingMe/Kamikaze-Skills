@@ -1,5 +1,5 @@
 ---
-name: next-use-remotion
+name: use-remotion
 description: Use when a video, title, transition, animated caption, chart, map or overlay is made with Remotion or React - starting a project, writing or fixing compositions, timing them to a narration, rendering, transparent output, opening Remotion Studio, upgrading Remotion, or its license - or when a Remotion render fails, has wrong colours, flickers, or comes out at the wrong length. Finds Remotion's official guides for the version in use.
 ---
 

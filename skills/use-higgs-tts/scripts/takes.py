@@ -8,6 +8,8 @@
   takes.py --dir <tools> --model <higgs.gguf> --backend <backend> --lines lines.txt --voice voice.wav --out takes --seeds 7 21 42
   takes.py ... --lines one-line.txt --out voices --seeds 10 20 30 40     no --voice: every seed invents another voice
 
+  takes.py ... --lead-in "This was some time ago."                       says this first in every take. cut_lead_in.py takes it away
+
 lines.txt has one block per line. The voice needs its exact transcript beside it: voice.wav and voice.txt.
 Writes <out>/<seed>/line_N.wav, and recipe.json with everything needed to record it again.
 Leave gaps between seeds: a take that runs on is recorded again with the next seed number.
@@ -67,12 +69,18 @@ def main():
     parser.add_argument("--voice", type=Path, help="WAV of the voice, with its transcript in a .txt beside it")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--seeds", type=int, nargs="+", default=[7, 21, 42])
+    parser.add_argument("--lead-in", help="a short sentence in the language of the lines, said before each one, so that no line loses its first sound")
     split = sys.argv.index("--") if "--" in sys.argv else len(sys.argv)
     args, extra = parser.parse_args(sys.argv[1:split]), sys.argv[split + 1:]
 
     lines = [line.strip() for line in args.lines.read_text(encoding="utf-8-sig").splitlines() if line.strip()]
     if not lines:
         sys.exit(f"ERROR: {args.lines} is empty")
+    if args.lead_in:
+        args.lead_in = args.lead_in.strip()
+        if TAG.search(args.lead_in) or args.lead_in[-1:] not in tuple(".!?。！？"):
+            sys.exit("ERROR: --lead-in is one plain sentence with its full stop, without tags")
+        lines = [f"{args.lead_in} {line}" for line in lines]              # no pause tag between them: with one voice it brought endless silence in 5 of 6 takes
     broken = False
     for number, line in enumerate(lines, 1):
         errors, warnings = check(line)
@@ -123,6 +131,9 @@ def main():
 
     if any(seed + 1 in args.seeds for seed in args.seeds):
         print("warning: seeds next to each other can give the same take. Leave gaps: 10 20 30")
+    if args.lead_in:
+        args.out.mkdir(parents=True, exist_ok=True)
+        (args.out / "lines-with-lead-in.txt").write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
     failed = []
     for seed in args.seeds:
         folder = args.out / str(seed)
@@ -130,7 +141,7 @@ def main():
             sys.exit(f"ERROR: {folder} already has takes. Use another --out or seed.")
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "recipe.json").write_text(json.dumps({"model": args.model.name, "seed": seed, "voice": str(args.voice or ""), "voice_text": said,
-            "options": options, "lines": lines}, ensure_ascii=False, indent=1), encoding="utf-8")
+            "options": options, "lead_in": args.lead_in, "lines": lines}, ensure_ascii=False, indent=1), encoding="utf-8")
         text = folder / "lines.txt"
         text.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         good, reason = record(seed, "--batch-text-file", str(text), "--out-dir", str(folder), count=len(lines))
@@ -148,7 +159,10 @@ def main():
         print(f"seed {seed}: {have} of {len(lines)} lines in {folder}", flush=True)
     for item in failed:
         print(f"FAILED {item}")
-    print("Now run measure.py, and compare what each take says with its line.")
+    if args.lead_in:
+        print(f"Now transcribe the takes against {args.out / 'lines-with-lead-in.txt'}, run cut_lead_in.py, and measure.py on what it wrote.")
+    else:
+        print("Now run measure.py, and compare what each take says with its line.")
     sys.exit(1 if failed else 0)
 
 

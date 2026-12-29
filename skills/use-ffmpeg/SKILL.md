@@ -1,5 +1,5 @@
 ---
-name: next-use-ffmpeg
+name: use-ffmpeg
 description: Use when a video or audio file must be checked, looked at, cut, joined, resized, mixed, levelled, captioned, compressed or converted with FFmpeg - contact sheets, joining blocks or voice takes, pauses, loudness (LUFS), burned-in captions, vertical reframing, share copies, thumbnails - or when a render has black or frozen parts, drift, silence, wrong colours or won't play, or when ffmpeg is missing.
 ---
 

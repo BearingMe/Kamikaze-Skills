@@ -1,5 +1,5 @@
 ---
-name: next-use-crisper-whisper
+name: use-crisper-whisper
 description: Use when a recording must become text, or needs the time of each word, with CrisperWhisper or Whisper through audio.cpp - transcripts, captions and subtitles (SRT), timing a known script to a narration, checking that generated speech says every word of its script - or when a transcript comes out empty, in the wrong language, or with wrong times.
 ---
 
@@ -7,7 +7,7 @@ description: Use when a recording must become text, or needs the time of each wo
 
 CrisperWhisper writes down what a recording says and when each word is said. The scripts here run it, compare what was heard with a script, and make captions. They also run plain Whisper, which has a free license.
 
-You need the **use-audio-cpp** skill (it may be named `next-use-audio-cpp`), which installs and runs the models. `<tools>` is the workspace's tools folder. Script paths are relative to this skill's folder.
+You need the **use-audio-cpp** skill, which installs and runs the models. `<tools>` is the workspace's tools folder. Script paths are relative to this skill's folder.
 
 ## Before you start
 
@@ -44,7 +44,7 @@ Beside each recording it writes `name.txt`, what was heard, and `name.json`, the
 | `HEARD` | there was no script to compare with |
 | `NO SPEECH` | nothing was heard. Check the file's level before blaming the model |
 
-`OK` is about words only. It says nothing about pronunciation, tone, or how the voice sounds, because the model repairs what it hears. Only a person can judge those.
+`OK` is about words only. It says nothing about pronunciation, tone, or how the voice sounds, because the model repairs what it hears. The word that opens a recording is repaired most: a voice that said "penAI" was `OK` as "OpenAI". Only a person can judge those.
 
 ## Make captions
 
@@ -65,6 +65,7 @@ If the recording is cut or changes speed afterwards, listen to the final audio a
 | You see | Do |
 |---|---|
 | `BAD`, but the words are there | Listen again to that recording alone, or with the other model if its license allows. If it is still missing, ask a person to listen |
+| Words, laughter or breaths where nobody speaks | The model invents them over long silences, such as the end of a film. Look at the level there, and cut the silence off before you listen |
 | Different words on a second run | Normal for unclear speech. Treat those words as doubtful |
 | A cut by word times clips a word, or leaves a gap | Cut on the silence in the audio, not on word times |
 

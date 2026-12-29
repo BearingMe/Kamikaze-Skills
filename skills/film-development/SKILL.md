@@ -1,5 +1,5 @@
 ---
-name: next-film-development
+name: film-development
 description: Use when a video has an approved spec and needs its script - narration, dialogue, words on screen, or the action and sounds of a film without words - or when a script has to be revised, shortened, checked, or has {{ notes }} in it.
 ---
 

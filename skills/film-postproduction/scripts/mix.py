@@ -19,9 +19,11 @@ From    start, end, a shot, "words", or a shot and "words" said from there on. T
         and  +0.5  or  -0.2  seconds
 Until   the same. Empty: the sound plays to its own end
 Level   how loud beside the voice, in dB. 0 is as loud as the voice, -24 is a soft bed under it. "alone" is the level while nobody speaks
-How     loop,  @ 12.5  to begin at that second of the file,  fade 0.5 1  for seconds in and out
+How     loop,  @ 12.5  to begin at that second of the file,  fade 0.5 1  for seconds in and out,  on hit  to put the loudest moment of
+        the sound on From, not its first moment: a stamp, a click or a drum takes a little time to strike
 
-Without a lead track, 0 is an ordinary speaking level. Prints JSON: where each sound fell, warnings, and the silences. Set the final loudness after this.
+Without a lead track, 0 is an ordinary speaking level. Prints JSON: where each sound fell and strikes ("hit"), how many dB louder or softer than the voice it is at
+that moment ("beside_the_voice"), warnings, and the silences. Set the final loudness after this.
 """
 import argparse, json, re, shutil, subprocess, sys
 from pathlib import Path
@@ -107,7 +109,7 @@ def main():
             at = words[hits[0] + len(want) - 1]["end"] if last else words[hits[0]]["start"]
         return max(0., at + float((shift or "0").replace(" ", "")))
 
-    base = -23.
+    base, lead = -23., np.zeros((0, 2), "f4")
     if a.lead:
         lead = load(a.lead, 0, a.ffmpeg); out[:min(total, len(lead))] += lead[:total]
         base = loudness(lead, .75)
@@ -130,7 +132,14 @@ def main():
         start = when(r["From"], name); until = when(r["Until"], name) if r.get("Until") else None
         if until is not None and until <= start:
             stop(f"{name} would end at {until:.2f} s, before it starts at {start:.2f} s")
-        x = load(path, begin, a.ffmpeg); own = len(x) / R; long = (until if until is not None else min(start + own, total / R)) - start
+        x = load(path, begin, a.ffmpeg); own = len(x) / R
+        k = R // 200; steps = np.sqrt((x[:len(x) // k * k].reshape(-1, k * 2) ** 2).mean(1)); hit = float(np.argmax(steps >= steps.max() * .7)) / 200 if len(steps) else 0.
+        if "on hit" in how:
+            if "loop" in how or hit > 1:
+                stop(f"{name}: on hit is for a short sound that strikes once. This one is loudest after {hit:.1f} s: begin nearer to it with @")
+            early = max(0., hit - start); start = max(0., start - hit)                             # at the very start of the film, what comes before the strike is cut
+            x = x[round(early * R):]; own = len(x) / R; hit -= early
+        long = (until if until is not None else min(start + own, total / R)) - start
         n = round(long * R)
         if n <= 0:
             stop(f"{name} would start at {start:.2f} s, after the film")
@@ -147,7 +156,15 @@ def main():
             volume *= 10 ** ((float(level[2]) - float(level[1])) * (1 - speaks) / 20)
         volume[:p] *= np.linspace(0, 1, p); volume[n - q:] *= np.linspace(1, 0, q)
         at = round(start * R); x = x[:total - at] * volume[:total - at, None]; out[at:at + len(x)] += x
-        report.append({"sound": name, "from": round(start, 2), "until": round(start + len(x) / R, 2), "gain": round(float(gain), 1)})
+        beside = None
+        if hit < 1 and "loop" not in how:                                                          # a strike can be as loud as the word it falls on, though the whole sound is softer
+            c = int(hit * R); rms = lambda y: 10 * np.log10((y ** 2).mean() + 1e-12) if len(y) else -120.
+            word = next((w["word"] for w in words if w["start"] - .05 <= start + hit <= w["end"] + .05), None)
+            beside = rms(x[max(0, c - R // 50):c + R // 25]) - rms(lead[max(0, at + c - R // 10):at + c + R // 10])
+            beside = round(float(beside)) if word else None
+            if word and beside > 0 and float(level[1]) <= -6:
+                warnings.append(f'{name} strikes at {start + hit:.2f} s, {beside} dB louder than the voice, on "{word}": can that word be heard? Lower it, or move it')
+        report.append({"sound": name, "from": round(start, 2), **({"hit": round(start + hit, 2)} if hit < 1 and "loop" not in how else {}), **({"beside_the_voice": beside} if beside is not None else {}), "until": round(start + len(x) / R, 2), "gain": round(float(gain), 1)})
         over = [w["word"] for w in words if w["end"] > start + .05 and w["start"] < start + len(x) / R - .05]
         if over and float(level[1]) > -10:
             warnings.append(f"{name} is loud ({level[1]}) while these words are said: {' '.join(over[:8])}{'...' if len(over) > 8 else ''}")
