@@ -47,18 +47,18 @@ Current skill groups (19 total):
 
 ## Manifest (`manifest.json`)
 
-[`manifest.json`](manifest.json) tracks each skill synced from Kamikaze so drift and updates can be checked accurately:
-- `originalName` — folder name in Kamikaze (immutable)
-- `currentName` — folder name under `skills/` in this repo
-- `originalHash` — content-only SHA-256 from the imported Kamikaze version (immutable)
-- `currentHash` — content-only SHA-256 of the current folder under `skills/`
+[`manifest.json`](manifest.json) tracks each skill's **source** (Kamikaze) and **local** (this repo) name and content-only SHA-256 hash so you can see at a glance whether everything is up to date:
+- `sourceName` — folder name in Kamikaze
+- `localName` — folder name under `skills/` in this repo
+- `sourceHash` — content-only SHA-256 from Kamikaze at the last sync
+- `localHash` — content-only SHA-256 of the folder under `skills/`
 
 Hash algorithm (folder name excluded; `__pycache__`, `*.pyc`, `*.pyo` excluded):
 ```text
 sha256 over sorted relative posix file paths (UTF-8) + NUL + byte length (ASCII) + NUL + raw file bytes + LF
 ```
 
-When you modify a skill under `skills/`, update only that skill's `currentHash` (and `currentName` if renamed) in `manifest.json`. Never change `originalName` or `originalHash`.
+When you modify a skill under `skills/`, update its `localHash` (and `localName` if renamed) in `manifest.json`. When you sync from Kamikaze, refresh both `sourceName`/`sourceHash` and `localName`/`localHash`.
 
 ## Verification
 
@@ -75,4 +75,4 @@ Before finishing changes to skills:
      ```
 2. **Check for cache files:** ensure no `__pycache__/`, `*.pyc`, or `*.pyo` exist under `skills/`.
 3. **Verify script syntax:** run `python -m py_compile` on any edited Python scripts.
-4. **Verify `manifest.json`:** confirm `currentHash` matches the recomputed content hash for any modified skill.
+4. **Verify `manifest.json`:** confirm `localHash` matches the recomputed content hash for any modified skill, and compare against `sourceHash` to check if it is in sync with Kamikaze.

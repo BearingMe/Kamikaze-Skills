@@ -115,7 +115,7 @@ Keep in mind:
 
 ## Sync & Manifest
 
-This repository is actively synced with the **Kamikaze** filmmaking project. [`manifest.json`](manifest.json) tracks each skill's `originalName`, `currentName`, and content-only SHA-256 hashes (`originalHash` vs. `currentHash`, excluding folder names and Python cache files) so changes can be compared across both repositories.
+This repository is actively synced with the **Kamikaze** filmmaking project. [`manifest.json`](manifest.json) tracks each skill's `sourceName`/`sourceHash` (Kamikaze) and `localName`/`localHash` (this repo) using content-only SHA-256 hashes (excluding folder names and Python cache files) so you can tell at a glance whether everything is up to date.
 
 See [`AGENTS.md`](AGENTS.md) for repository conventions and verification steps.
 
